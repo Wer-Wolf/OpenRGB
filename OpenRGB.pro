@@ -10,6 +10,7 @@
 QT +=                                                                                           \
     core                                                                                        \
     gui                                                                                         \
+    serialport                                                                                 \
 
 #-----------------------------------------------------------------------------------------------#
 # Set compiler to use C++17 to make std::filesystem available                                   #
@@ -264,6 +265,7 @@ SOURCES +=                                                                      
     interop/DeviceGuardLock.cpp                                                                 \
     interop/DeviceGuardManager.cpp                                                              \
     net_port/net_port.cpp                                                                       \
+    serial_port/find_usb_serial_port.cpp                                                        \
     serial_port/serial_port.cpp                                                                 \
     StringUtils.cpp                                                                             \
     AutoStart/AutoStart.cpp                                                                     \
@@ -344,7 +346,6 @@ win32:SOURCES +=                                                                
     i2c_smbus/Windows/i2c_smbus_amdadl.cpp                                                      \
     i2c_smbus/Windows/i2c_smbus_nvapi.cpp                                                       \
     scsiapi/scsiapi_windows.c                                                                   \
-    serial_port/find_usb_serial_port_win.cpp                                                    \
     SuspendResume/SuspendResume_Windows.cpp                                                     \
     wmi/wmi.cpp                                                                                 \
     AutoStart/AutoStart-Windows.cpp                                                             \
@@ -527,7 +528,6 @@ contains(QMAKE_PLATFORM, linux) {
     dependencies/NVFC/nvapi.cpp                                                                 \
     i2c_smbus/Linux/i2c_smbus_linux.cpp                                                         \
     scsiapi/scsiapi_linux.c                                                                     \
-    serial_port/find_usb_serial_port_linux.cpp                                                  \
     AutoStart/AutoStart-Linux.cpp                                                               \
     SPDAccessor/EE1004Accessor_Linux.cpp                                                        \
     SPDAccessor/SPD5118Accessor_Linux.cpp                                                       \
@@ -657,7 +657,6 @@ contains(QMAKE_PLATFORM, freebsd) {
 
     SOURCES +=                                                                                  \
     dependencies/hueplusplus-1.2.0/src/LinHttpHandler.cpp                                       \
-    serial_port/find_usb_serial_port_linux.cpp                                                  \
     AutoStart/AutoStart-FreeBSD.cpp                                                             \
     SuspendResume/SuspendResume_Linux_FreeBSD.cpp                                               \
     startup/main_FreeBSD_Linux_MacOS.cpp                                                        \
@@ -728,7 +727,6 @@ macx {
 
     SOURCES +=                                                                                  \
     dependencies/hueplusplus-1.2.0/src/LinHttpHandler.cpp                                       \
-    serial_port/find_usb_serial_port_macos.cpp                                                  \
     AutoStart/AutoStart-MacOS.cpp                                                               \
     qt/macutils.mm                                                                              \
     SuspendResume/SuspendResume_MacOS.cpp                                                       \
